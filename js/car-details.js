@@ -284,6 +284,13 @@ function renderCarDetails(car) {
         });
     }
 
+    const ctraBtn = document.querySelector('.hero-cta');
+    if (ctaBt) {
+        ctraBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    }
+
     const galleryItems = document.querySelectorAll('.gallery-item');
     const heroSection = document.querySelector('.details-hero');
 
