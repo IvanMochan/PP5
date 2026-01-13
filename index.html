@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oRENTacja - Wypożyczalnia Samochodów</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="oRENTacja Logo" class="logo-icon">
+                <span>o<span class="highlight">RENT</span>acja</span>
+            </a>
+            <button class="menu-toggle" aria-label="Toggle Navigation">
+                <span class="hamburger"></span>
+            </button>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html#catalog">Katalog</a></li>
+                    <li><a href="about.html">O nas</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                    <li class="mobile-only"><a href="login.html">Zaloguj się</a></li>
+                </ul>
+            </nav>
+                <div class="user-actions">
+                    <a href="login.html" id="loginLink" class="btn btn-secondary">Zaloguj się</a>
+                    <div id="userInfo" class="user-info hidden">
+                    <span id="userName">Klient</span>
+                    <button id="dashboardBtn" class="btn btn-small">Mój Profil</button>
+                    <button id="logoutBtn" class="btn btn-text">Wyloguj</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Rental<br>Kraków</h1>
+                    <p>Wypożycz samochód w Krakowie już od 199 PLN. Rezerwuj online na dni, tygodnie lub miesiące.</p>
+                </div>
+                <div class="hero-image-container">
+                    <img src="assets/hero_car.webp" alt="Samochód w Krakowie" class="hero-car-img" onerror="this.src='https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80'">
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="catalog-section">
+            <div class="container">
+                <div class="catalog-header">
+                        <h2>Nasza Flota</h2>
+                        <p class="section-description">Niezależnie od tego, czy potrzebujesz pojazdu na romantyczną podróż we dwoje, rodzinny wypad, czy służbową podróż, nasza flota jest gotowa sprostać Twoim oczekiwaniom. Wybierając nas, wybierasz nie tylko samochód, ale również doświadczenie, które pozostawi niezapomniane wrażenia.</p>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Szukaj samochodu (np. Audi)...">
+                    </div>
+                </div>
+                
+                <div class="catalog-layout">
+                    <aside class="filters-sidebar">
+                        <div class="sidebar-header">
+                            <h3>Filtry</h3>
+                            <button id="resetFilters" class="btn-text">Resetuj</button>
+                        </div>
+                        <div class="filter-group">
+                            <label for="typeFilter">Typ Pojazdu</label>
+                            <select id="typeFilter">
+                                <option value="all">Wszystkie</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="suv">SUV</option>
+                                <option value="hatchback">Hatchback</option>
+                                <option value="sport">Sport</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <div class="filter-label-row">
+                                <label for="priceFilter">Cena (brutto/doba)</label>
+                                <span id="priceValue" class="filter-value">Do 2800 PLN</span>
+                            </div>
+                            <input type="range" id="priceFilter" min="100" max="2800" step="100" value="2800">
+                        </div>
+                         <div class="filter-group">
+                            <label>Skrzynia biegów</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="transmission" value="Automat" checked>
+                                    <span class="checkmark"></span>
+                                    Automat
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" name="transmission" value="Manual" checked>
+                                    <span class="checkmark"></span>
+                                    Manual
+                                </label>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <div id="carList" class="car-grid">
+                        <p class="loading-msg">Ładowanie oferty...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-content-section dark-bg">
+            <div class="container text-center">
+                <h2>Najlepsza wypożyczalnia samochodów w Polsce</h2>
+                
+                <div class="info-item-block">
+                    <h3>Auta na każdą okazję</h3>
+                    <p>Jesteśmy dumną wypożyczalnią samochodów, oferującą najwyższą jakość zarówno w zakresie samochodów sportowych, luksusowych, jak i praktycznych aut na wynajem.</p>
+                </div>
+
+                <div class="info-item-block">
+                    <h3>Samochody dla wymagających</h3>
+                    <p>Nasza flota samochodów została starannie dobrana, aby spełnić oczekiwania nawet najbardziej wymagających klientów. Oferujemy zarówno eleganckie samochody luksusowe, jak i mocne samochody sportowe, dostosowując się do różnych potrzeb i stylów życia.</p>
+                </div>
+
+                <div class="info-item-block">
+                    <h3>Czystość i bezpieczeństwo na pierwszym miejscu</h3>
+                    <p>Przywiązujemy ogromną wagę do utrzymania naszych pojazdów w najwyższej czystości. Każde auto przed wynajmem jest gruntownie sprzątane i poddawane szczegółowej kontroli technicznej, aby zapewnić Ci bezpieczną i komfortową podróż.</p>
+                </div>
+
+                <div class="info-item-block">
+                    <h3>Szybka i prosta rezerwacja</h3>
+                    <p>Twój czas jest dla nas ważny. Dlatego stworzyliśmy prosty i intuicyjny system rezerwacji online, który pozwala błyskawicznie zarezerwować wymarzone auto. Bez zbędnych formalności, bez straty cennego czasu.</p>
+                </div>
+
+                <div class="info-item-block">
+                    <h3>Stały kontakt i obsługa Klienta na najwyższym poziomie</h3>
+                    <p>Nasz zespół pasjonatów motoryzacji jest zawsze do Twojej dyspozycji. Zapewniamy pełne wsparcie na każdym etapie wynajmu, dbając o to, aby każda Twoja podróż z oRENTacja była niezapomnianym przeżyciem.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <h2 class="section-title text-center">Najczęściej Zadawane Pytania (FAQ)</h2>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question">Jakie dokumenty są potrzebne do wynajmu? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Do wynajmu samochodu wymagamy ważnego prawa jazdy (posiadanego od co najmniej 2 lat) oraz dowodu osobistego lub paszportu. W przypadku obcokrajowców może być wymagane międzynarodowe prawo jazdy.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Czy mogę wyjechać wypożyczonym samochodem za granicę? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Tak, wyjazd za granicę jest możliwy do większości krajów Unii Europejskiej po wcześniejszym zgłoszeniu i uzyskaniu pisemnej zgody. Może się to wiązać z dodatkową opłatą ubezpieczeniową.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Jak wysoka jest kaucja? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Wysokość kaucji zależy od klasy wybranego samochodu. Dla aut klasy ekonomicznej wynosi ona zazwyczaj 500-1000 PLN, natomiast dla aut luksusowych i sportowych może być wyższa. Kaucja jest blokowana na karcie płatniczej.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Czy można wynająć auto bez karty kredytowej? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Dla większości grup pojazdów akceptujemy karty debetowe. Jednak przy wynajmie aut klasy Premium i Sport wymagana może być karta kredytowa do zabezpieczenia kaucji.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Co w przypadku kolizji lub awarii? <span class="faq-icon">+</span></button>
+                        <div class="faq-answer">
+                            <p>Zapewniamy całodobową pomoc Assistance. W przypadku awarii lub kolizji należy niezwłocznie skontaktować się z naszą infolinią pod numerem podanym w umowie wynajmu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="premium-footer">
+        <div class="footer-container">
+            <div class="footer-main-grid">
+                <div class="footer-col footer-brand">
+                    <a href="index.html" class="logo">
+                        <span>o<span class="highlight">RENT</span>acja</span>
+                    </a>
+                    <p>Twoja brama do świata luksusu i niezapomnianych wrażeń za kierownicą. Oferujemy starannie wyselekcjonowaną flotę aut premium w sercu Krakowa.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4h5a4 4 0 0 1-4 4"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <div class="footer-contact-item">
+                        <div class="contact-icon-wrap">📞</div>
+                        <div class="contact-text-wrap">
+                            <span class="contact-label">Zadzwoń do nas</span>
+                            <span class="contact-value">+48 123 456 789</span>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="contact-icon-wrap">📧</div>
+                        <div class="contact-text-wrap">
+                            <span class="contact-label">Napisz e-mail</span>
+                            <span class="contact-value">kontakt@orentacja.pl</span>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="contact-icon-wrap">📍</div>
+                        <div class="contact-text-wrap">
+                            <span class="contact-label">Odwiedź nas</span>
+                            <span class="contact-value">ul. Rakowicka 27, Kraków</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Flota</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html#catalog">Sportowe</a></li>
+                        <li><a href="index.html#catalog">SUV</a></li>
+                        <li><a href="index.html#catalog">Luksusowe</a></li>
+                        <li><a href="index.html#catalog">Wszystkie auta</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Na skróty</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="about.html">O nas</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="#">Polityka Prywatności</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="copyright">
+                    © 2026 oRENTacja. Wszystkie prawa zastrzeżone.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Regulamin</a>
+                    <a href="#">Polityka prywatności</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

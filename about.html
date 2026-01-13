@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O nas - oRENTacja</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="js/auth.js" defer></script>
+    <style>
+        .about-hero {
+            background-image: linear-gradient(rgba(30, 41, 59, 0.8), rgba(30, 41, 59, 0.9)), url('assets/backgrounds/about_us_background.avif');
+            padding: var(--spacing-xl) 0;
+            color: var(--white);
+            text-align: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .about-section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .about-text h2 {
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="oRENTacja Logo" class="logo-icon">
+                <span>o<span class="highlight">RENT</span>acja</span>
+            </a>
+            <nav class="main-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html#catalog">Katalog</a></li>
+                    <li><a href="about.html">O nas</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <a href="login.html" id="loginLink" class="btn btn-secondary btn-small">Zaloguj się</a>
+                <div id="userInfo" class="user-info hidden">
+                    <span id="userName"></span>
+                    <button id="dashboardBtn" class="btn btn-small">Mój Profil</button>
+                    <button id="logoutBtn" class="btn btn-text">Wyloguj</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <div class="container">
+                <h1>Poznaj oRENTacja</h1>
+                <p>Twoja droga, nasze samochody.</p>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80" alt="Nasze biuro" style="width: 100%; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+                    </div>
+                    <div class="about-text">
+                        <h2>Nasza Historia</h2>
+                        <p><strong>oRENTacja</strong> powstała w 2015 roku z prostego pomysłu: wynajem samochodu nie powinien być skomplikowany. Założyciel, Piotr Nowak, po wielu frustrujących doświadczeniach z tradycyjnymi wypożyczalniami, postanowił stworzyć miejsce, gdzie klient czuje się jak partner, a nie jak petent.</p>
+                        <p>Nazwa firmy to gra słów łącząca "RENT" (wynajem) i "Orientację". Wierzymy, że dobra oRENTacja w terenie to podstawa udanej podróży, a nasze samochody to najlepsze narzędzia, by dotrzeć do celu.</p>
+                        <p>Dzisiaj dysponujemy flotą ponad 500 pojazdów w całej Polsce, od ekonomicznych aut miejskich po luksusowe SUV-y. Nasza misja pozostaje niezmienna: <strong>Mobilność bez granic.</strong></p>
+                    </div>
+                </div>
+
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🛡️</div>
+                        <h3>Bezpieczeństwo</h3>
+                        <p>Każdy nasz samochód przechodzi regularne przeglądy techniczne. Twoje bezpieczeństwo to nasz priorytet.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">⏱️</div>
+                        <h3>Szybkość</h3>
+                        <p>Minimum formalności. Rezerwujesz online, odbierasz kluczyki i ruszasz w drogę w 15 minut.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💎</div>
+                        <h3>Transparentność</h3>
+                        <p>Żadnych ukrytych opłat. Cena, którą widzisz przy rezerwacji, to cena końcowa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="premium-footer">
+        <div class="footer-container">
+            <div class="footer-main-grid">
+                <div class="footer-col footer-brand">
+                    <a href="index.html" class="logo">
+                        <span>o<span class="highlight">RENT</span>acja</span>
+                    </a>
+                    <p>Twoja brama do świata luksusu i niezapomnianych wrażeń za kierownicą. Oferujemy starannie wyselekcjonowaną flotę aut premium w sercu Krakowa.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="TikTok">
+                            <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4h5a4 4 0 0 1-4 4"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Kontakt</h4>
+                    <div class="footer-contact-item">
+                        <div class="contact-icon-wrap">📞</div>
+                        <div class="contact-text-wrap">
+                            <span class="contact-label">Zadzwoń do nas</span>
+                            <span class="contact-value">+48 123 456 789</span>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="contact-icon-wrap">📧</div>
+                        <div class="contact-text-wrap">
+                            <span class="contact-label">Napisz e-mail</span>
+                            <span class="contact-value">kontakt@orentacja.pl</span>
+                        </div>
+                    </div>
+                    <div class="footer-contact-item">
+                        <div class="contact-icon-wrap">📍</div>
+                        <div class="contact-text-wrap">
+                            <span class="contact-label">Odwiedź nas</span>
+                            <span class="contact-value">ul. Rakowicka 27, Kraków</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Flota</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html#catalog">Sportowe</a></li>
+                        <li><a href="index.html#catalog">SUV</a></li>
+                        <li><a href="index.html#catalog">Luksusowe</a></li>
+                        <li><a href="index.html#catalog">Wszystkie auta</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Na skróty</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="about.html">O nas</a></li>
+                        <li><a href="contact.html">Kontakt</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="#">Polityka Prywatności</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+                <div class="copyright">
+                    © 2026 oRENTacja. Wszystkie prawa zastrzeżone.
+                </div>
+                <div class="footer-bottom-links">
+                    <a href="#">Regulamin</a>
+                    <a href="#">Polityka prywatności</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
